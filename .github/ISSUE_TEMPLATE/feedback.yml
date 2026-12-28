@@ -1,0 +1,12 @@
+name: Feedback
+description: Feedback
+labels: [feedback]
+body:
+    - type: dropdown
+      attributes: { label: Overall rating, options: ["5 — Excellent", "4 — Good", "3 — Okay", "2 — Poor", "1 — Bad"] }
+    - type: textarea
+      attributes: { label: What worked well }
+    - type: textarea
+      attributes: { label: What was frustrating or confusing }
+    - type: input
+      attributes: { label: City / booking flow used }

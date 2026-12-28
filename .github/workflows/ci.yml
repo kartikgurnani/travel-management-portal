@@ -1,0 +1,9 @@
+name: CI
+on: { push: { branches: [main] }, pull_request: {} }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder — wire to the monorepo toolchain in Phase 1 (see docs/ROADMAP.md)
+        run: echo "CI scaffold: add pnpm install, lint, typecheck, test steps here."

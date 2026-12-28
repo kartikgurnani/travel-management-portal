@@ -1,0 +1,17 @@
+name: Booking issue
+description: Booking issue
+labels: [booking]
+body:
+    - type: dropdown
+      attributes: { label: Booking type, options: [Flight, Hotel, Cab, Bundle (flight+hotel/cab), Train, Bus, Experience] }
+      validations: { required: true }
+    - type: input
+      attributes: { label: City / route, placeholder: "e.g. Jaipur hotels, Pune airport cab" }
+      validations: { required: true }
+    - type: input
+      attributes: { label: Provider shown, placeholder: "MakeMyTrip, Booking.com, Skyscanner, …" }
+    - type: textarea
+      attributes: { label: What went wrong, description: Wrong price, failed payment, no confirmation, refund, etc. Do NOT paste card numbers or passwords. }
+      validations: { required: true }
+    - type: input
+      attributes: { label: Booking reference (last 4 chars only), placeholder: "Do not post full PNR/payment details publicly" }

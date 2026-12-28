@@ -1,0 +1,11 @@
+name: Community suggestion
+description: Community suggestion
+labels: [suggestion]
+body:
+    - type: textarea
+      attributes: { label: Your suggestion, description: Idea for a feature, city, provider, or improvement. }
+      validations: { required: true }
+    - type: dropdown
+      attributes: { label: Category, options: [New feature, New city, New provider, UX/design, Pricing/offers, Accessibility, Other] }
+    - type: textarea
+      attributes: { label: Who benefits and how }

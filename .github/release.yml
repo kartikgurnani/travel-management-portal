@@ -1,0 +1,20 @@
+# Auto-generated release-note categories. See docs/releases/TEMPLATE.md for the full release template.
+changelog:
+  exclude:
+    labels: [no-release-note, docs, chore, ci]
+    authors: [dependabot]
+  categories:
+    - title: "New features"
+      labels: [enhancement, feature]
+    - title: "City-wise booking"
+      labels: [city-booking]
+    - title: "Provider integrations"
+      labels: [integration]
+    - title: "Flights, hotels & cabs"
+      labels: [flights, hotels, cabs]
+    - title: "Bug fixes"
+      labels: [bug, fix]
+    - title: "Performance & reliability"
+      labels: [performance, reliability]
+    - title: "Documentation"
+      labels: [documentation]

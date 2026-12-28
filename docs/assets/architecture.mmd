@@ -1,0 +1,21 @@
+flowchart LR
+  T[Traveller<br/>Web / Mobile] --> GW[API Gateway<br/>/api/v1]
+  A[Admin Console] --> GW
+  GW --> APP[NestJS Modular Monolith<br/>identity · cities · search<br/>providers · booking · payments<br/>pricing · content · notifications]
+  APP --> PA[Provider Adapters<br/>MakeMyTrip · Booking.com<br/>Skyscanner · Google · Bing<br/>+ cab/flight/hotel partners]
+  PA -. official APIs / affiliate<br/>deep links .-> EXT[Travel Providers]
+  APP --> PG[(PostgreSQL<br/>users · bookings · payments · ledger)]
+  APP --> MY[(MySQL<br/>provider catalogue)]
+  APP --> MO[(MongoDB<br/>itineraries · raw payloads · content)]
+  APP --> RD[(Redis<br/>cache · queues · rate limits)]
+  APP --> S3[(S3 / MinIO<br/>images · documents)]
+  W[Workers<br/>sync · indexers · embeddings] --> PG
+  W --> MY
+  W --> MO
+  W --> PA
+  W --> ES[(Elasticsearch<br/>flight/hotel/cab search · autocomplete)]
+  W --> QD[(Qdrant<br/>vectors · recommendations)]
+  APP --> ES
+  APP --> QD
+  APP -. transactional outbox events .-> W
+  T -. city pages: flights to · hotels in · cabs within .-> APP

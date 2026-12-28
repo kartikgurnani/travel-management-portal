@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community suggestions & feedback (Discussions)
+    url: https://github.com/kartikgurnani/travel-management-portal/discussions
+    about: Ideas, feedback, questions, and show-and-tell live in Discussions — see docs/COMMUNITY.md
+  - name: Security vulnerability
+    url: https://github.com/kartikgurnani/travel-management-portal/blob/main/SECURITY.md
+    about: Do not open a public issue for security problems. Follow SECURITY.md.

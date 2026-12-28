@@ -1,0 +1,18 @@
+name: Bug report
+description: Bug report
+labels: [bug]
+body:
+    - type: textarea
+      attributes: { label: What happened, description: Clear steps to reproduce. }
+      validations: { required: true }
+    - type: textarea
+      attributes: { label: Expected behaviour }
+      validations: { required: true }
+    - type: input
+      attributes: { label: Steps to reproduce, placeholder: "1. Go to … 2. Search city … 3. Click …" }
+    - type: input
+      attributes: { label: City / route affected, placeholder: "e.g. Goa hotels, Delhi→Mumbai flights" }
+    - type: dropdown
+      attributes: { label: Area, options: [Flights, Hotels, Cabs, City page, Search, Booking/checkout, Payments, Account, Provider integration, Other] }
+    - type: textarea
+      attributes: { label: Screenshots / logs, description: Remove tokens, emails, and booking PNRs before pasting. }
