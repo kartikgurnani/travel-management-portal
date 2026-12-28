@@ -1,9 +1,31 @@
 name: CI
 on: { push: { branches: [main] }, pull_request: {} }
+permissions:
+  contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Placeholder — wire to the monorepo toolchain in Phase 1 (see docs/ROADMAP.md)
-        run: echo "CI scaffold: add pnpm install, lint, typecheck, test steps here."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate local Compose port bindings
+        shell: bash
+        run: |
+          docker compose --env-file .env.example config --format json > "$RUNNER_TEMP/compose.json"
+          python3 - "$RUNNER_TEMP/compose.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as config:
+              services = json.load(config)["services"]
+          failures = []
+          for name, service in services.items():
+              if service.get("network_mode") == "host":
+                  failures.append(f"{name}: host networking is not allowed")
+              for port in service.get("ports", []):
+                  if port.get("host_ip") != "127.0.0.1":
+                      failures.append(f"{name}: port {port['target']} must bind to 127.0.0.1")
+          if failures:
+              sys.exit("\n".join(failures))
+          PY
