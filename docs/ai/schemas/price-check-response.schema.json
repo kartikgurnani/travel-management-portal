@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/price-check-response.schema.json",
+  "title": "PriceCheckResponse",
+  "description": "Copyright (c) 2026 Kartik Gurnani. All rights reserved.",
+  "type": "object",
+  "required": ["checkedAt", "providersChecked", "verdicts"],
+  "additionalProperties": false,
+  "properties": {
+    "checkedAt": {"type": "string", "format": "date-time"},
+    "providersChecked": {"type": "array", "items": {"type": "string"}},
+    "verdicts": {"type": "array", "items": {"$ref": "price-verdict.schema.json"}}
+  }
+}

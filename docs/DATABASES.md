@@ -14,6 +14,8 @@ Rule zero: **every fact has exactly one owning database.** Other databases hold 
 | **Redis 7** | — (ephemeral) | Cache (search results, city pages), sessions, rate limits, BullMQ queues, locks | Speed and queueing; nothing here is the only copy of anything important. |
 | **S3 / MinIO** | Images, documents, invoices, exports | — | Object storage for binaries; URLs/metadata stored in PostgreSQL/MongoDB. |
 | **Redpanda/Kafka** (Phase 3) | Event log | — | BookingConfirmed, PriceChanged, InventoryUpdated… replaces/augments the outbox relay. |
+| **PostgreSQL** (AI layer) | `price_checks`, `ai_model_routes`, `ai_invocations` | — | Audit which live model checked which price, with cost (see docs/ai/) |
+| **Qdrant** (AI layer) | — (derived) | `travel-embeddings` via T4 embedding models (Vertex/Azure) | Semantic city/offer search; collection versioned by embedding model |
 
 ## Consistency & sync rules
 

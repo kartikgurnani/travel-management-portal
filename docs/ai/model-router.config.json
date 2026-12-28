@@ -1,0 +1,86 @@
+{
+  "$comment": "Copyright (c) 2026 Kartik Gurnani. All rights reserved. Alias definitions only — live model IDs are resolved at runtime from each path's catalog. Never put credentials in this file.",
+  "version": "1.0.0-draft",
+  "aliases": {
+    "price.extract.fast": {
+      "tier": "T1",
+      "requires": ["tools", "json_schema"],
+      "preference": ["lowest_cost_per_task"],
+      "maxOutputTokens": 2048,
+      "confidenceThreshold": 0.8,
+      "escalatesTo": "price.verify.standard"
+    },
+    "price.verify.standard": {
+      "tier": "T2",
+      "requires": ["tools", "json_schema"],
+      "preference": ["balanced_quality_cost"],
+      "maxOutputTokens": 4096,
+      "confidenceThreshold": 0.85,
+      "escalatesTo": "price.verify.premium"
+    },
+    "price.verify.premium": {
+      "tier": "T3",
+      "requires": ["tools", "json_schema", "reasoning"],
+      "preference": ["top_reasoning"],
+      "maxOutputTokens": 4096,
+      "dailyBudgetUsdCap": 25,
+      "escalatesTo": null
+    },
+    "embed.travel": {
+      "tier": "T4",
+      "requires": ["embeddings"],
+      "preference": ["travel_domain_quality"],
+      "collection": "travel-embeddings"
+    }
+  },
+  "paths": {
+    "manus_proxy": {
+      "protocol": "openai-compatible",
+      "baseUrlEnv": "MANUS_LLM_BASE_URL",
+      "catalogEndpoint": "/models",
+      "families": ["openai", "google", "anthropic-if-listed"],
+      "notes": "IDs/pricing/capabilities from live catalog; exclude deprecated/shutdown entries; apply per-family token/reasoning gotchas from catalog capabilities."
+    },
+    "openai_direct": {
+      "protocol": "openai-compatible",
+      "baseUrlEnv": "OPENAI_API_BASE_URL",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "families": ["openai"]
+    },
+    "anthropic_direct": {
+      "protocol": "anthropic-messages",
+      "baseUrlEnv": "ANTHROPIC_API_BASE_URL",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "families": ["anthropic"]
+    },
+    "vertex_ai": {
+      "protocol": "vertex-aiplatform",
+      "projectEnv": "GCP_PROJECT_ID",
+      "regionEnv": "VERTEX_REGION",
+      "auth": "gcp-service-account",
+      "families": ["google-gemini", "anthropic-claude-model-garden", "meta-llama-model-garden"],
+      "notes": "Model Garden partner models (Claude, Llama) served via Vertex endpoints under GCP IAM/billing."
+    },
+    "azure_openai": {
+      "protocol": "azure-openai",
+      "endpointEnv": "AZURE_OPENAI_ENDPOINT",
+      "apiKeyEnv": "AZURE_OPENAI_API_KEY",
+      "authFallback": "entra-id",
+      "families": ["openai-deployments"],
+      "notes": "Use deployment names, not global model IDs; api-version pinned per environment."
+    },
+    "azure_ai_foundry": {
+      "protocol": "azure-ai-foundry",
+      "endpointEnv": "AZURE_AI_FOUNDRY_ENDPOINT",
+      "apiKeyEnv": "AZURE_AI_FOUNDRY_API_KEY",
+      "families": ["meta-llama", "mistral", "open-models"]
+    }
+  },
+  "guardrails": {
+    "excludeDeprecatedModels": true,
+    "requireSchemaValidation": true,
+    "logInvocationsToPostgres": true,
+    "archiveSampledPayloadsToMongoRedacted": true,
+    "budgets": {"alertAtPercent": [50, 80, 100], "killSwitchPerAlias": true, "killSwitchPerPath": true}
+  }
+}

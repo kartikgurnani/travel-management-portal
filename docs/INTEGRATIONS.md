@@ -45,3 +45,7 @@ Normalised output schemas: `FlightOffer`, `HotelOffer`, `CabOffer`, `BookingConf
 2. Implement the adapter against the sandbox/mock, add contract tests.
 3. Record terms (TTL, attribution, cancellation) in `capabilities()` and this doc.
 4. Ship behind a feature flag; monitor conversion and error rates before ramp-up.
+
+## AI-assisted price verification
+
+Aggregator results are verified across providers by the multi-model AI layer (Manus, Gemini, Claude, ChatGPT, Meta AI via Vertex AI / Azure OpenAI endpoints): T1 extraction → T2 verification → T3 premium judging, with adapter re-price remaining authoritative for charges. See [MULTI_MODEL_AI_LAYER.md](ai/MULTI_MODEL_AI_LAYER.md).

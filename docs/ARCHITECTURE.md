@@ -93,3 +93,7 @@ See `docs/adr/`: 0001 modular monolith first · 0002 polyglot persistence · 000
 
 ## 9. Scalability & multi-cloud (summary)
 The API tier is stateless and horizontally scaled; search/vectors scale independently; workers absorb peaks asynchronously; CDN/edge serves city pages and media. Production runs cloud-agnostically across Azure, AWS, and GCP, operated from the owner's Multi-Cloud Manager repository. Detail: [SCALABILITY.md](SCALABILITY.md) · [MULTI_CLOUD.md](MULTI_CLOUD.md) · [SECURITY_ARCHITECTURE.md](SECURITY_ARCHITECTURE.md) · [CODE_SAFETY.md](CODE_SAFETY.md).
+
+## 10. Multi-model AI layer (price intelligence)
+
+A router module (`price-intelligence`) uses Manus, Gemini, Claude, ChatGPT/GPT, Meta Llama, Vertex AI and Azure OpenAI through tiered aliases (T1 fast → T2 standard → T3 premium judge, T4 embeddings) to normalise, verify and explain aggregator prices across Skyscanner, MakeMyTrip and Booking.com. LLMs never set prices — adapter re-price and the PostgreSQL ledger remain authoritative. Detail: [MULTI_MODEL_AI_LAYER.md](ai/MULTI_MODEL_AI_LAYER.md) · [PROVIDER_ENDPOINTS.md](ai/PROVIDER_ENDPOINTS.md).
