@@ -1,0 +1,88 @@
+# Aggregator layer — portal-facing API sketch (canonical, provider-agnostic)
+# Copyright (c) 2026 Kartik Gurnani. All rights reserved.
+# Full spec: AGGREGATOR_ADAPTER_SPEC.md. Provider bindings: Skyscanner, MakeMyTrip, Booking.com.
+openapi: 3.1.0
+info:
+  title: Travel Management Portal — Aggregator API
+  version: 1.0.0-draft
+  description: >
+    Portal-facing canonical API backed by aggregator adapters (Skyscanner METASEARCH,
+    MakeMyTrip TRAVEL_REQUEST/AFFILIATE, Booking.com DEMAND_API). Money is always
+    {amountMinor, currency}. Mutations require Idempotency-Key.
+servers:
+  - url: https://api.travel-portal.example/api/v1
+tags: [{name: Cities}, {name: Flights}, {name: Stays}, {name: Cars}, {name: Offers}, {name: Bookings}, {name: Webhooks}]
+components:
+  parameters:
+    CityId: {name: cityId, in: query, required: true, schema: {type: string}, description: Portal-canonical city id}
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: true, schema: {type: string, format: uuid}}
+  schemas:
+    Money: {type: object, required: [amountMinor, currency], properties: {amountMinor: {type: integer, minimum: 0}, currency: {type: string, pattern: '^[A-Z]{3}$'}}}
+    Error: {type: object, required: [error], properties: {error: {type: object, required: [code, message, retryable], properties: {code: {type: string, enum: [PROVIDER_TIMEOUT, PROVIDER_RATE_LIMITED, PROVIDER_UNAVAILABLE, PRICE_CHANGED, OFFER_EXPIRED, BOOKING_NOT_SUPPORTED, PROVIDER_REJECTED, UPSTREAM_AUTH, VALIDATION_FAILED]}, message: {type: string}, retryable: {type: boolean}, details: {type: object}}}}}
+    FlightOffer:
+      type: object
+      required: [offerToken, providerId, price, priceKind, legs]
+      properties:
+        offerToken: {type: string}
+        providerId: {type: string, enum: [skyscanner, makemytrip, bookingcom, mock]}
+        providerOfferId: {type: string}
+        price: {$ref: '#/components/schemas/Money'}
+        priceKind: {type: string, enum: [LIVE, INDICATIVE]}
+        expiresAt: {type: string, format: date-time}
+        deepLink: {type: string, format: uri}
+        legs: {type: array, minItems: 1, items: {type: object, required: [originIata, destinationIata, departAt], properties: {carrier: {type: string}, flightNumber: {type: string}, originIata: {type: string}, destinationIata: {type: string}, departAt: {type: string, format: date-time}, arriveAt: {type: string, format: date-time}, cabin: {type: string}}}}
+    StayOffer:
+      type: object
+      required: [offerToken, providerId, price, priceKind, property, checkIn, checkOut]
+      properties:
+        offerToken: {type: string}
+        providerId: {type: string, enum: [skyscanner, makemytrip, bookingcom, mock]}
+        price: {$ref: '#/components/schemas/Money'}
+        priceKind: {type: string, enum: [LIVE, INDICATIVE]}
+        deepLink: {type: string, format: uri}
+        checkIn: {type: string, format: date}
+        checkOut: {type: string, format: date}
+        property: {type: object, required: [providerPropertyId, name, cityId], properties: {providerPropertyId: {type: string}, name: {type: string}, cityId: {type: string}, starRating: {type: number}, reviewScore: {type: number}}}
+        rate: {type: object, properties: {boardBasis: {type: string}, refundable: {type: boolean}, cancellationPolicy: {type: string}}}
+    RepriceRequest: {type: object, required: [offerToken], properties: {offerToken: {type: string}}}
+    RepriceResult: {type: object, required: [offerToken, currentPrice, changed], properties: {offerToken: {type: string}, currentPrice: {$ref: '#/components/schemas/Money'}, changed: {type: boolean}}}
+    HoldRequest: {type: object, required: [offerToken, travellers], properties: {offerToken: {type: string}, travellers: {type: array, minItems: 1, items: {type: object, required: [name], properties: {name: {type: string}, email: {type: string, format: email}, isPrimary: {type: boolean}}}}}}
+    BookingResult: {type: object, required: [bookingId, status], properties: {bookingId: {type: string}, status: {type: string, enum: [HELD, CONFIRMED, CANCELLED, HANDOFF_PENDING]}, providerBookingId: {type: string}, pnr: {type: string}, deepLink: {type: string, format: uri}, travelRequestUrl: {type: string, format: uri}}}
+paths:
+  /cities/search:
+    get: {tags: [Cities], summary: City/place autocomplete (city-first), parameters: [{name: q, in: query, required: true, schema: {type: string}}], responses: {'200': {description: Suggestions}}}
+  /flights/search:
+    get:
+      tags: [Flights]
+      summary: Flight offers (ES index + live adapter fan-out)
+      parameters: [{$ref: '#/components/parameters/CityId'}, {name: fromIata, in: query, required: true, schema: {type: string}}, {name: toIata, in: query, required: true, schema: {type: string}}, {name: depart, in: query, required: true, schema: {type: string, format: date}}, {name: return, in: query, schema: {type: string, format: date}}, {name: adults, in: query, schema: {type: integer, minimum: 1, default: 1}}, {name: children, in: query, schema: {type: integer, minimum: 0, default: 0}}, {name: infants, in: query, schema: {type: integer, minimum: 0, default: 0}}]
+      responses: {'200': {description: Offer page}}
+  /stays/search:
+    get:
+      tags: [Stays]
+      summary: Stay offers in a city
+      parameters: [{$ref: '#/components/parameters/CityId'}, {name: checkIn, in: query, required: true, schema: {type: string, format: date}}, {name: checkOut, in: query, required: true, schema: {type: string, format: date}}, {name: rooms, in: query, schema: {type: integer, minimum: 1, default: 1}}, {name: adults, in: query, schema: {type: integer, minimum: 1, default: 2}}]
+      responses: {'200': {description: Offer page}}
+  /cars/search:
+    get: {tags: [Cars], summary: Cab/car offers within a city, parameters: [{$ref: '#/components/parameters/CityId'}], responses: {'200': {description: Offer page}}}
+  /offers/{offerToken}/reprice:
+    post:
+      tags: [Offers]
+      summary: Re-validate price before payment or handoff
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {name: offerToken, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Current price}, '409': {description: PRICE_CHANGED}}
+  /bookings/holds:
+    post:
+      tags: [Bookings]
+      summary: Create hold (bookable) or register deep-link/travel-request handoff (metasearch)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/HoldRequest'}}}}
+      responses: {'201': {description: Hold or handoff created}, '422': {description: BOOKING_NOT_SUPPORTED / PROVIDER_REJECTED}}
+  /bookings/{id}/confirm:
+    post: {tags: [Bookings], summary: Confirm after payment, parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {name: id, in: path, required: true, schema: {type: string}}], responses: {'200': {description: Confirmed}}}
+  /bookings/{id}/cancel:
+    post: {tags: [Bookings], summary: Cancel per provider policy, parameters: [{$ref: '#/components/parameters/IdempotencyKey'}, {name: id, in: path, required: true, schema: {type: string}}], responses: {'200': {description: Cancellation result}}}
+  /bookings/{id}:
+    get: {tags: [Bookings], summary: Booking status, parameters: [{name: id, in: path, required: true, schema: {type: string}}], responses: {'200': {description: Status}}}
+  /webhooks/{provider}:
+    post: {tags: [Webhooks], summary: Provider notification receiver (signature verified in adapter), parameters: [{name: provider, in: path, required: true, schema: {type: string, enum: [skyscanner, makemytrip, bookingcom]}}], responses: {'202': {description: Accepted}}}

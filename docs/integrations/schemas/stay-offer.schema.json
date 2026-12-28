@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/stay-offer.schema.json",
+  "title": "StayOffer",
+  "description": "Canonical stay/hotel offer. Copyright (c) 2026 Kartik Gurnani. All rights reserved.",
+  "type": "object",
+  "required": ["offerToken", "providerId", "price", "priceKind", "property", "checkIn", "checkOut"],
+  "additionalProperties": false,
+  "properties": {
+    "offerToken": {"type": "string", "minLength": 8},
+    "providerId": {"type": "string", "enum": ["skyscanner", "makemytrip", "bookingcom", "mock"]},
+    "providerOfferId": {"type": "string"},
+    "price": {"$ref": "money.schema.json"},
+    "priceKind": {"type": "string", "enum": ["LIVE", "INDICATIVE"]},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "deepLink": {"type": "string", "format": "uri"},
+    "checkIn": {"type": "string", "format": "date"},
+    "checkOut": {"type": "string", "format": "date"},
+    "property": {
+      "type": "object",
+      "required": ["providerPropertyId", "name", "cityId"],
+      "additionalProperties": false,
+      "properties": {
+        "providerPropertyId": {"type": "string"},
+        "name": {"type": "string"},
+        "cityId": {"type": "string"},
+        "starRating": {"type": "number", "minimum": 0, "maximum": 5},
+        "reviewScore": {"type": "number"}
+      }
+    },
+    "rate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boardBasis": {"type": "string"},
+        "refundable": {"type": "boolean"},
+        "cancellationPolicy": {"type": "string"}
+      }
+    }
+  }
+}

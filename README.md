@@ -58,6 +58,7 @@ docker compose up -d          # Postgres, MySQL, Mongo, Elasticsearch, Redis, Qd
 - [Databases](docs/DATABASES.md) — which DB owns what, and the rules between them
 - [Integrations](docs/INTEGRATIONS.md) — Google, Bing, Skyscanner, MakeMyTrip, Booking.com, and more
 - [City-wise booking](docs/CITY_BOOKING.md) — the city-first product model
+- [Aggregator adapter spec (Skyscanner · MakeMyTrip · Booking.com)](docs/integrations/AGGREGATOR_ADAPTER_SPEC.md)
 - [API sketch](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Community](docs/COMMUNITY.md)
 - [Phase 2 plan](docs/PHASE2_PLAN.md) · [Multi-cloud (Azure/AWS/GCP)](docs/MULTI_CLOUD.md) · [Security architecture](docs/SECURITY_ARCHITECTURE.md)
 - [Code safety](docs/CODE_SAFETY.md) · [Scalability](docs/SCALABILITY.md) · [Community features](docs/COMMUNITY_FEATURES.md) · [Stakeholder presentation](docs/STAKEHOLDER_PRESENTATION.md)

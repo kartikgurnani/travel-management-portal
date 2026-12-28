@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/flight-offer.schema.json",
+  "title": "FlightOffer",
+  "description": "Canonical flight offer. Copyright (c) 2026 Kartik Gurnani. All rights reserved.",
+  "type": "object",
+  "required": ["offerToken", "providerId", "price", "priceKind", "legs"],
+  "additionalProperties": false,
+  "properties": {
+    "offerToken": {"type": "string", "minLength": 8},
+    "providerId": {"type": "string", "enum": ["skyscanner", "makemytrip", "bookingcom", "mock"]},
+    "providerOfferId": {"type": "string"},
+    "price": {"$ref": "money.schema.json"},
+    "priceKind": {"type": "string", "enum": ["LIVE", "INDICATIVE"]},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "deepLink": {"type": "string", "format": "uri"},
+    "attribution": {"type": "object", "properties": {"providerName": {"type": "string"}, "requiredText": {"type": "string"}}},
+    "legs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["originIata", "destinationIata", "departAt"],
+        "additionalProperties": false,
+        "properties": {
+          "carrier": {"type": "string"},
+          "flightNumber": {"type": "string"},
+          "originIata": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "destinationIata": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "departAt": {"type": "string", "format": "date-time"},
+          "arriveAt": {"type": "string", "format": "date-time"},
+          "cabin": {"type": "string", "enum": ["ECONOMY", "PREMIUM_ECONOMY", "BUSINESS", "FIRST"]}
+        }
+      }
+    }
+  }
+}
