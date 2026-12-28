@@ -43,7 +43,15 @@ travel-management-portal/
 └── .github/         # templates, workflows, release config
 ```
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:3427e1668d4282099e6d93453cd78969070eae65ee4a5800f59e6241851e90de -->
+
 ## Getting started (Phase 0 scaffold)
+
+Use Docker Engine 28 or newer with Docker Compose. The data services are for local development and publish to IPv4 loopback. See the [security policy](SECURITY.md#local-data-layer) and [upgrade instructions](docs/DEPLOYMENT.md#local-data-layer-upgrade).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ```bash
 cp .env.example .env

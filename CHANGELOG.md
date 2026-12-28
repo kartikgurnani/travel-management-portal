@@ -4,7 +4,22 @@ Copyright (c) 2026 Kartik Gurnani. All rights reserved.
 
 Format follows Keep a Changelog. Releases use docs/releases/TEMPLATE.md.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a23dfe4f9d6d2c03ebae680622e8bff3cdb78840638910617b3cfde618ab601b -->
+
 ## Unreleased
+
+### Security
+- Published ports for all seven local data services now bind to IPv4 loopback. CI checks the resolved Compose configuration for non-loopback port bindings and host networking.
+- CI uses a read-only checkout token and does not persist it. Pull requests labeled `security` appear in the Security category of generated release notes unless excluded by the release configuration.
+
+### Fixed
+- Removed an option dropped in MySQL 8.4 so the local database can start with its default authentication settings.
+
+Local upgrade instructions and compatibility details are in [Deployment](docs/DEPLOYMENT.md#local-data-layer-upgrade).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ### Added
 - Multi-model AI layer for cross-provider price checking: Manus AI, Gemini, Claude, ChatGPT/GPT, Meta AI (Llama) via Vertex AI and Azure OpenAI endpoints, tiered alias routing (T1–T4), live-catalog resolution, price-verdict schemas (`docs/ai/`).

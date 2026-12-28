@@ -4,6 +4,8 @@ changelog:
     labels: [no-release-note, docs, chore, ci]
     authors: [dependabot]
   categories:
+    - title: "Security"
+      labels: [security]
     - title: "New features"
       labels: [enhancement, feature]
     - title: "City-wise booking"

@@ -19,7 +19,16 @@
 ### Bug fixes
 -
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:d5e51e03335091e4b48eb4543be4935d9cee8cc56de477190be635d61fc7eb4c -->
+
+### Security
+- <!-- Describe security fixes, affected environments, and any required operator action. Link to public advisories when available. -->
+
 ### Database & infrastructure changes
+
+<!-- /coderabbit-ai-generated:v1 -->
 - <!-- migrations, index changes, reindexing, embedding changes; link PRs -->
 
 ### Breaking changes
