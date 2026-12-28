@@ -2,7 +2,7 @@
 
 Book flights, hotels, cabs, and complete city itineraries in one place — built city-first, powered by multiple databases, and designed to aggregate travel suppliers through a single provider-adapter layer.
 
-> **Owner:** Kartik Gurnani · **Licence:** Proprietary, all rights reserved (see [LICENSE](LICENSE)) · **Status:** Architecture & scaffolding phase
+> **Owner:** Kartik Gurnani · **Licence:** Proprietary, all rights reserved (see [LICENSE](LICENSE)) · **Status:** Architecture & scaffolding phase · **Repository:** public
 
 ![Architecture](docs/assets/architecture.png)
 
@@ -59,6 +59,8 @@ docker compose up -d          # Postgres, MySQL, Mongo, Elasticsearch, Redis, Qd
 - [Integrations](docs/INTEGRATIONS.md) — Google, Bing, Skyscanner, MakeMyTrip, Booking.com, and more
 - [City-wise booking](docs/CITY_BOOKING.md) — the city-first product model
 - [API sketch](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Community](docs/COMMUNITY.md)
+- [Phase 2 plan](docs/PHASE2_PLAN.md) · [Multi-cloud (Azure/AWS/GCP)](docs/MULTI_CLOUD.md) · [Security architecture](docs/SECURITY_ARCHITECTURE.md)
+- [Code safety](docs/CODE_SAFETY.md) · [Scalability](docs/SCALABILITY.md) · [Community features](docs/COMMUNITY_FEATURES.md) · [Stakeholder presentation](docs/STAKEHOLDER_PRESENTATION.md)
 
 ## Community
 

@@ -26,3 +26,7 @@ Owner: Kartik Gurnani. This portal is built in the open within this repository, 
 - Be respectful. No spam, no affiliate-link dumping, no personal data.
 - One suggestion per discussion where possible, so it can be voted on.
 - Providers: suggest official APIs and affiliate programmes. The portal does not scrape sites against their terms (see [INTEGRATIONS.md](INTEGRATIONS.md)).
+
+## Community features roadmap
+
+In-portal reviews, saved/shared itineraries, Q&A, and loyalty features are planned in [COMMUNITY_FEATURES.md](COMMUNITY_FEATURES.md) (Phases 3–4). Until then, GitHub Discussions + issue forms above are the single community front door.

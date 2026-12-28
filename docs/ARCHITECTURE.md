@@ -90,3 +90,6 @@ A bundle is a booking group linking a flight booking, hotel booking(s), and cab 
 ## 8. Decision records
 
 See `docs/adr/`: 0001 modular monolith first · 0002 polyglot persistence · 0003 provider adapter pattern.
+
+## 9. Scalability & multi-cloud (summary)
+The API tier is stateless and horizontally scaled; search/vectors scale independently; workers absorb peaks asynchronously; CDN/edge serves city pages and media. Production runs cloud-agnostically across Azure, AWS, and GCP, operated from the owner's Multi-Cloud Manager repository. Detail: [SCALABILITY.md](SCALABILITY.md) · [MULTI_CLOUD.md](MULTI_CLOUD.md) · [SECURITY_ARCHITECTURE.md](SECURITY_ARCHITECTURE.md) · [CODE_SAFETY.md](CODE_SAFETY.md).
