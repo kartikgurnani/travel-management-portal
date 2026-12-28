@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/price-verdict.schema.json",
+  "title": "PriceVerdict",
+  "description": "Advisory AI verdict on an aggregator offer. Never alters price. Copyright (c) 2026 Kartik Gurnani. All rights reserved.",
+  "type": "object",
+  "required": ["offerToken", "status", "confidence", "modelAlias", "checkedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "offerToken": {"type": "string"},
+    "providerId": {"type": "string", "enum": ["skyscanner", "makemytrip", "bookingcom", "mock"]},
+    "status": {"type": "string", "enum": ["OK", "SUSPECT", "STALE", "DUPLICATE"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "modelAlias": {"type": "string", "enum": ["price.extract.fast", "price.verify.standard", "price.verify.premium"]},
+    "modelId": {"type": "string", "description": "Live catalog ID that produced this verdict (audit)"},
+    "providerPath": {"type": "string", "enum": ["manus_proxy", "openai_direct", "anthropic_direct", "vertex_ai", "azure_openai", "azure_ai_foundry"]},
+    "explanation": {"type": "string", "maxLength": 500},
+    "checkedAt": {"type": "string", "format": "date-time"}
+  }
+}
