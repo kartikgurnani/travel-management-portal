@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/error.schema.json",
+  "title": "PortalError",
+  "description": "Copyright (c) 2026 Kartik Gurnani. All rights reserved.",
+  "type": "object",
+  "required": ["error"],
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "retryable"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string", "enum": ["PROVIDER_TIMEOUT", "PROVIDER_RATE_LIMITED", "PROVIDER_UNAVAILABLE", "PRICE_CHANGED", "OFFER_EXPIRED", "BOOKING_NOT_SUPPORTED", "PROVIDER_REJECTED", "UPSTREAM_AUTH", "VALIDATION_FAILED"]},
+        "message": {"type": "string"},
+        "retryable": {"type": "boolean"},
+        "details": {"type": "object", "description": "May carry providerCode and providerId; never carries secrets or PII"}
+      }
+    }
+  }
+}

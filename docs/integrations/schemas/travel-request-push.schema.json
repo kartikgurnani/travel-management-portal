@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/travel-request-push.schema.json",
+  "title": "MakeMyTrip myBiz TravelRequestPush",
+  "description": "Mirrors the official myBiz POST /corporate/v1/create/partner/travel-request contract field-for-field. Copyright (c) 2026 Kartik Gurnani. All rights reserved.",
+  "type": "object",
+  "required": ["deviceDetails", "travellerDetails", "services", "trfId"],
+  "additionalProperties": false,
+  "properties": {
+    "deviceDetails": {
+      "type": "object", "required": ["platform", "version"], "additionalProperties": false,
+      "properties": {
+        "platform": {"type": "string", "enum": ["ANDROID", "IOS", "DESKTOP"]},
+        "version": {"type": "string"}
+      }
+    },
+    "travellerDetails": {
+      "type": "object", "required": ["paxDetails"], "additionalProperties": false,
+      "properties": {
+        "paxDetails": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["name", "email"], "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "email": {"type": "string", "format": "email"},
+              "isPrimaryPax": {"type": "boolean", "default": false}
+            }
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "FLIGHT": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["serviceId", "tripType", "travelClass", "journeyDetails"],
+            "additionalProperties": false,
+            "properties": {
+              "serviceId": {"type": "string"},
+              "tripType": {"type": "string", "enum": ["ONEWAY", "ONWARDS", "ROUND_TRIP", "MULTICITY"]},
+              "travelClass": {"type": "string", "enum": ["ECONOMY", "PREMIUM_ECONOMY", "BUSINESS"]},
+              "paxDetails": {
+                "type": "object", "additionalProperties": false,
+                "properties": {
+                  "adult": {"type": "integer", "minimum": 0},
+                  "child": {"type": "object", "additionalProperties": false, "properties": {"count": {"type": "integer", "minimum": 0}, "age": {"type": "array", "items": {"type": "integer"}}}},
+                  "infant": {"type": "integer", "minimum": 0}
+                }
+              },
+              "journeyDetails": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "required": ["from", "to", "departureDate"], "additionalProperties": false,
+                  "properties": {
+                    "from": {"$ref": "#/$defs/airport"},
+                    "to": {"$ref": "#/$defs/airport"},
+                    "departureDate": {"type": "integer", "description": "Epoch milliseconds (official MMT convention)"},
+                    "arrivalDate": {"type": "integer", "description": "Epoch milliseconds"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "HOTEL": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["serviceId", "cityCode", "checkin", "checkout", "roomDetailsPaxWise"],
+            "additionalProperties": false,
+            "properties": {
+              "serviceId": {"type": "string"},
+              "cityCode": {"type": "string", "description": "Locus city code issued by MakeMyTrip (e.g. CTBLR)"},
+              "cityName": {"type": "string"},
+              "countryCode": {"type": "string"},
+              "countryName": {"type": "string"},
+              "checkin": {"type": "integer", "description": "Epoch milliseconds"},
+              "checkout": {"type": "integer", "description": "Epoch milliseconds"},
+              "roomDetailsPaxWise": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "properties": {
+                    "adult": {"type": "integer", "minimum": 0},
+                    "child": {"type": "object", "additionalProperties": false, "properties": {"count": {"type": "integer", "minimum": 0}, "age": {"type": "array", "items": {"type": "integer"}}, "infant": {"type": "integer", "minimum": 0}}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reasonForTravel": {"type": "object", "additionalProperties": false, "properties": {"reason": {"type": "string"}}},
+    "approvalDetails": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "approvalRequired": {"type": "boolean"},
+        "approverDetails": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"approvalLevel": {"type": "integer"}, "name": {"type": "string"}, "emailId": {"type": "string", "format": "email"}}}}
+      }
+    },
+    "trfId": {"type": "string", "description": "Travel requisition number (portal-generated, unique)"}
+  },
+  "$defs": {
+    "airport": {
+      "type": "object", "required": ["airportCode"], "additionalProperties": false,
+      "properties": {
+        "airportCode": {"type": "string", "description": "IATA airport code"},
+        "cityName": {"type": "string"},
+        "countryCode": {"type": "string"},
+        "countryName": {"type": "string"}
+      }
+    }
+  }
+}

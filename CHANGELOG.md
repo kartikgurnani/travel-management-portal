@@ -7,6 +7,9 @@ Format follows Keep a Changelog. Releases use docs/releases/TEMPLATE.md.
 ## Unreleased
 
 ### Added
+- Aggregator adapter specification for Skyscanner, MakeMyTrip and Booking.com: canonical contract, OpenAPI sketch, sequence flows and JSON Schemas (`docs/integrations/`). See PR `feat/aggregator-adapter-spec`.
+
+### Added
 - Repository scaffold: architecture, roadmap, multi-database strategy, provider integration plan, city-wise booking model.
 - GitHub templates: detailed PR template, issue forms (bug, feature, booking, integration, suggestion, feedback), release-note categories.
 - Local data layer via docker-compose (PostgreSQL, MySQL, MongoDB, Elasticsearch, Redis, Qdrant, MinIO).

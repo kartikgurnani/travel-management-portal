@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kartikgurnani/travel-management-portal/schemas/money.schema.json",
+  "title": "Money",
+  "description": "Copyright (c) 2026 Kartik Gurnani. All rights reserved. Integer minor units only — never floats.",
+  "type": "object",
+  "required": ["amountMinor", "currency"],
+  "additionalProperties": false,
+  "properties": {
+    "amountMinor": {"type": "integer", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+  }
+}
