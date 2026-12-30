@@ -10,6 +10,9 @@ Format follows Keep a Changelog. Releases use docs/releases/TEMPLATE.md.
 
 ## Unreleased
 
+### Added
+- Stakeholder reply template to collect Vertex AI and Azure region/residency decisions, cross-cloud failover preferences, and per-tier AI budget limits before the price-verification pilot (`docs/ai/STAKEHOLDER_CONFIGURATION_FEEDBACK_TEMPLATE.md`).
+
 ### Security
 - Published ports for all seven local data services now bind to IPv4 loopback. CI checks the resolved Compose configuration for non-loopback port bindings and host networking.
 - CI uses a read-only checkout token and does not persist it. Pull requests labeled `security` appear in the Security category of generated release notes unless excluded by the release configuration.
