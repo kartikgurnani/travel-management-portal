@@ -6,4 +6,5 @@ Copyright (c) 2026 Kartik Gurnani. All rights reserved.
 - [Model router config](model-router.config.json) — aliases, provider paths (Manus proxy, OpenAI, Anthropic, Vertex AI, Azure OpenAI, Azure AI Foundry), guardrails
 - [Provider endpoints](PROVIDER_ENDPOINTS.md) — Vertex AI, Azure OpenAI, direct APIs, Manus proxy access per family
 - [Price-check schemas](schemas/) — `price-verdict`, `price-check-response`
+- [Stakeholder configuration feedback template](STAKEHOLDER_CONFIGURATION_FEEDBACK_TEMPLATE.md) — collect Vertex AI and Azure regions, failover preferences, and tier budget thresholds
 - Aggregator adapters (price sources): [AGGREGATOR_ADAPTER_SPEC.md](../integrations/AGGREGATOR_ADAPTER_SPEC.md)
