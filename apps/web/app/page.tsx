@@ -1,9 +1,10 @@
 import { OfferCard } from "@/components/OfferCard";
+import { RepricingGateDemo } from "@/components/RepricingGateDemo";
 import { demoOffers } from "@/lib/demo-offers";
 
 export default function HomePage() {
   const attentionCount = demoOffers.filter(
-    (offer) => offer.status === "STALE" || offer.status === "SUSPECT" || offer.status === "UNVERIFIED",
+    (offer) => offer.status === "STALE" || offer.status === "SUSPECT" || offer.status === "DUPLICATE" || offer.status === "UNVERIFIED",
   ).length;
 
   return (
@@ -58,6 +59,8 @@ export default function HomePage() {
           {demoOffers.map((offer) => <OfferCard key={offer.id} offer={offer} />)}
         </div>
       </section>
+
+      <RepricingGateDemo />
 
       <section id="how-checks-work" className="trust-note" aria-labelledby="trust-title">
         <div className="trust-icon" aria-hidden="true">✓</div>

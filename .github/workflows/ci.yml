@@ -16,7 +16,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Typecheck and build traveller web preview
         working-directory: apps/web
-        run: npm ci && npm run typecheck && npm run build
+        run: npm ci && npm test && npm run typecheck && npm run build
       - name: Validate local Compose port bindings
         shell: bash
         run: |

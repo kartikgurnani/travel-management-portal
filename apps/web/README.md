@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Kartik Gurnani. All rights reserved.
 
-This Next.js app is the first traveller-facing UI slice for price-verification status on search offers. It shows provider attribution, the provider quote, advisory-check state, a checked-at time, and an explanation. The current page uses clearly labeled illustrative fixtures; live travel-provider APIs and AI verification are not connected yet.
+This Next.js app is the traveller-facing UI preview for price-verification status on search offers. It shows provider attribution, the provider quote, advisory-check state, a checked-at time, and an explanation. Its re-pricing panel simulates unchanged, changed, and unavailable provider-quote outcomes. The current page uses illustrative fixtures; live travel-provider APIs, AI verification, booking, and payment are not connected.
 
 ## Run locally
 
@@ -12,10 +12,10 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. `npm run typecheck` checks TypeScript and `npm run build` builds the app.
+Open `http://localhost:3000`. Run `npm test` for fallback/re-pricing policy tests, `npm run typecheck` for TypeScript validation, and `npm run build` to build the app.
 
 ## Price integrity and fallback behavior
 
-The displayed amount is always labeled as a provider quote. Advisory statuses never replace the provider's price. An unverified offer remains visible with its source and a clear note that no check was recorded. Actual checkout must continue to use provider re-pricing as defined in `docs/ai/MULTI_MODEL_AI_LAYER.md`.
+The displayed amount is always labeled as a provider quote. Advisory statuses never replace the provider's price. An unverified offer remains visible with its source and a clear note that no usable check was recorded. The interactive panel is simulation only: actual checkout must re-price through the original provider, compare the fresh quote, require consent for changes, and fail closed on errors. See the [detailed fallback and re-pricing contract](../../docs/ai/PRICE_VERIFICATION_FALLBACK_AND_REPRICING.md).
 
 The `SearchOffer` view model is an app-level presentation contract for the search UI. When the API implementation is added, map the existing price-verdict response into this view model and remove the demo fixtures; do not treat the fixture values as live inventory.
