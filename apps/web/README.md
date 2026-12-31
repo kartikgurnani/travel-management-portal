@@ -7,12 +7,11 @@ This Next.js app is the traveller-facing UI preview for price-verification statu
 ## Run locally
 
 ```bash
-cd apps/web
-npm ci
-npm run dev
+pnpm install
+pnpm --filter travel-portal-web dev
 ```
 
-Open `http://localhost:3000`. Run `npm test` for fallback/re-pricing policy tests, `npm run typecheck` for TypeScript validation, and `npm run build` to build the app.
+Open `http://localhost:3000`. Run `pnpm --filter travel-portal-web test` for fallback/re-pricing policy tests, `pnpm --filter travel-portal-web typecheck` for TypeScript validation, and `pnpm --filter travel-portal-web build` to build the app.
 
 ## Price integrity and fallback behavior
 

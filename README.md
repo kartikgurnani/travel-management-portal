@@ -37,28 +37,26 @@ Full detail: [Architecture](docs/ARCHITECTURE.md) · [Database strategy](docs/DA
 travel-management-portal/
 ├── apps/            # web (Next.js), admin, mobile-web shells
 ├── services/        # api (NestJS), workers, search-indexer
-├── packages/        # shared contracts, ui, config, provider-sdk
+├── packages/        # shared contracts, UI, config, provider SDK
 ├── docs/            # architecture, roadmap, integrations, ADRs
 ├── infra/           # docker, environments, IaC notes
 └── .github/         # templates, workflows, release config
 ```
 
-<!-- coderabbit-ai-generated:v1 -->
+## Getting started
 
-<!-- coderabbit-ai-generated-section:v1:3427e1668d4282099e6d93453cd78969070eae65ee4a5800f59e6241851e90de -->
-
-## Getting started (Phase 0 scaffold)
-
-Use Docker Engine 28 or newer with Docker Compose. The data services are for local development and publish to IPv4 loopback. See the [security policy](SECURITY.md#local-data-layer) and [upgrade instructions](docs/DEPLOYMENT.md#local-data-layer-upgrade).
-
-<!-- /coderabbit-ai-generated:v1 -->
+Requirements: Node.js 22+, Corepack, pnpm 10.6.5+, and Docker Engine 28+ with Docker Compose.
 
 ```bash
+corepack enable
+corepack prepare pnpm@10.6.5 --activate
+pnpm install
 cp .env.example .env
 docker compose up -d          # Postgres, MySQL, Mongo, Elasticsearch, Redis, Qdrant, MinIO
-# Run the traveller-facing UI preview (sample data only):
-cd apps/web && npm ci && npm run dev
+pnpm --filter travel-portal-web dev
 ```
+
+The traveller-facing UI preview uses sample data only; live travel-provider APIs, AI verification, booking, and payment are not connected. Run workspace checks from the repository root with `pnpm test`, `pnpm typecheck`, and `pnpm build`.
 
 ## Documentation
 
