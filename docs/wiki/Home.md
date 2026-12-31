@@ -4,9 +4,11 @@ This Wiki section documents a proposed way to search approved public-web sources
 
 ## Pages
 
-- [Search and AI knowledge](https://github.com/kartikgurnani/travel-management-portal/wiki/Search-and-AI-Knowledge) — retrieval flow, grounded answers, citations, and delivery stages. [Repository copy](Search-and-AI-Knowledge.md).
-- [Repository knowledge](https://github.com/kartikgurnani/travel-management-portal/wiki/Repository-Knowledge) — read-only access, indexing, permission checks, and file-level citations. [Repository copy](Repository-Knowledge.md).
-- [Search provider status](https://github.com/kartikgurnani/travel-management-portal/wiki/Search-Provider-Status) — current Google and Microsoft options, lifecycle limits, and non-scraping rules. [Repository copy](Search-Provider-Status.md).
+- [Search and AI knowledge](Search-and-AI-Knowledge.md) — retrieval flow, grounded answers, citations, and delivery stages.
+- [Repository knowledge](Repository-Knowledge.md) — read-only access, indexing, permission checks, and file-level citations.
+- [Search provider status](Search-Provider-Status.md) — current Google and Microsoft options, lifecycle limits, and non-scraping rules.
+
+These pages are maintained in `docs/wiki/` and can be mirrored to the GitHub Wiki after its first page is created.
 
 ## Implementation status
 
