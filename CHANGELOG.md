@@ -11,6 +11,8 @@ Format follows Keep a Changelog. Releases use docs/releases/TEMPLATE.md.
 ## Unreleased
 
 ### Added
+- Initial pnpm workspace and Turborepo task graph for the existing web preview.
+- Shared strict TypeScript compiler defaults in `@travel-portal/typescript-config`.
 - Stakeholder reply template to collect Vertex AI and Azure region/residency decisions, cross-cloud failover preferences, and per-tier AI budget limits before the price-verification pilot (`docs/ai/STAKEHOLDER_CONFIGURATION_FEEDBACK_TEMPLATE.md`).
 
 ### Security

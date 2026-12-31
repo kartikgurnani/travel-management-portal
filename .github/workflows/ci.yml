@@ -1,5 +1,8 @@
 name: CI
-on: { push: { branches: [main] }, pull_request: {} }
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -12,11 +15,18 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
-      - name: Typecheck and build traveller web preview
-        working-directory: apps/web
-        run: npm ci && npm test && npm run typecheck && npm run build
+      - name: Enable pinned pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.6.5 --activate
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Test traveller web preview
+        run: pnpm --filter travel-portal-web test
+      - name: Typecheck traveller web preview
+        run: pnpm --filter travel-portal-web typecheck
+      - name: Build traveller web preview
+        run: pnpm --filter travel-portal-web build
       - name: Validate local Compose port bindings
         shell: bash
         run: |

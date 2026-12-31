@@ -54,11 +54,15 @@ Use Docker Engine 28 or newer with Docker Compose. The data services are for loc
 <!-- /coderabbit-ai-generated:v1 -->
 
 ```bash
+corepack enable
+corepack prepare pnpm@10.6.5 --activate
+pnpm install
 cp .env.example .env
 docker compose up -d          # Postgres, MySQL, Mongo, Elasticsearch, Redis, Qdrant, MinIO
-# Run the traveller-facing UI preview (sample data only):
-cd apps/web && npm ci && npm run dev
+pnpm --filter travel-portal-web dev
 ```
+
+The traveller-facing UI preview uses sample data only; live travel-provider APIs, AI verification, booking, and payment are not connected. Run workspace checks from the repository root with `pnpm test`, `pnpm typecheck`, and `pnpm build`.
 
 ## Documentation
 
