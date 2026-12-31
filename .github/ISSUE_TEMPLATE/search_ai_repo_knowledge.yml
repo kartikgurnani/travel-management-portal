@@ -1,0 +1,91 @@
+name: Search, AI, or repository-knowledge request
+description: Propose public-web lookup, AI answers grounded in sources, or read-only repository search.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not include API keys, tokens, passwords, private source code, traveller records,
+        booking details, payment data, or other sensitive information in a public issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What question or user workflow should this capability support?
+      placeholder: Describe who needs it, what they ask, and what a useful answer enables.
+    validations:
+      required: true
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Primary capability
+      options:
+        - Public web or search-engine lookup
+        - Google Places or configured-site search
+        - AI answer grounded in external sources
+        - Repository search or reading
+        - AI answer grounded in repository files
+        - Combined web and repository search
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: sources
+    attributes:
+      label: Requested source types
+      description: Select all that apply. Name the exact product/API where known.
+      options:
+        - label: Google search or Google Cloud search product
+        - label: Google Places API
+        - label: Microsoft/Bing grounding or another Microsoft search product
+        - label: Another licensed public-web search provider
+        - label: Public GitHub repository
+        - label: Private GitHub repository with explicit owner authorization
+        - label: Project documentation or local corpus
+        - label: Other source
+  - type: textarea
+    id: source-scope
+    attributes:
+      label: Source scope and official documentation
+      description: >-
+        Provide provider/API documentation URLs. For repository access, list owner/repo,
+        branch or commit, and allowed paths. Do not include credentials.
+      placeholder: Include domains, regions, languages, repo paths, refs, or exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: answer-requirements
+    attributes:
+      label: Answer, citations, and freshness requirements
+      description: >-
+        Specify the expected answer format, citation details, acceptable source age,
+        locale, and how conflicting or missing evidence should be handled.
+    validations:
+      required: true
+  - type: textarea
+    id: data-policy
+    attributes:
+      label: Data sensitivity and privacy constraints
+      description: >-
+        Describe data classification, retention, residency, provider-training restrictions,
+        access rules, and any data that must never be sent to a model or search provider.
+      placeholder: Do not provide real personal, travel, booking, payment, or secret data.
+    validations:
+      required: true
+  - type: textarea
+    id: compliance
+    attributes:
+      label: Provider terms and operational constraints
+      description: >-
+        Note known API status, licensing, attribution, caching, rate-limit, cost, and
+        anti-scraping constraints. Link to official terms where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable tests, citation requirements, authorization checks, and failure behavior.
+      placeholder: Use specific outcomes that reviewers can verify.
+    validations:
+      required: true

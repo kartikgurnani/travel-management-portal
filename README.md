@@ -70,6 +70,7 @@ The traveller-facing UI preview uses sample data only; live travel-provider APIs
 - [Roadmap](docs/ROADMAP.md) — phased plan from scaffold to launch
 - [Databases](docs/DATABASES.md) — which DB owns what, and the rules between them
 - [Integrations](docs/INTEGRATIONS.md) — Google, Bing, Skyscanner, MakeMyTrip, Booking.com, and more
+- [Search, AI, and repository knowledge Wiki](docs/wiki/Home.md) — provider status, grounded search, repository reading, citations, and access boundaries
 - [City-wise booking](docs/CITY_BOOKING.md) — the city-first product model
 - [Aggregator adapter spec (Skyscanner · MakeMyTrip · Booking.com)](docs/integrations/AGGREGATOR_ADAPTER_SPEC.md)
 - [Multi-model AI layer (Manus · Gemini · Claude · ChatGPT · Meta AI · Vertex · Azure OpenAI)](docs/ai/MULTI_MODEL_AI_LAYER.md)

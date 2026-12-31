@@ -34,6 +34,8 @@ Detailed plan: [PHASE2_PLAN.md](PHASE2_PLAN.md). Summary:
 - Extract `search` and `providers` services; Redpanda/Kafka event backbone; CDC from PostgreSQL/MySQL to search.
 - Horizontal scaling: stateless API replicas, read replicas, Elasticsearch/Qdrant clusters, Redis cluster; CDN multi-region; edge caching of city pages.
 - Vector recommendations: similar hotels/trips, semantic city search ("beach city near Goa"), support-assistant RAG over help content.
+- Licensed public-web lookup through a currently supported provider, with AI answers grounded in approved sources and provider citations.
+- Read-only repository search and Q&A over explicitly authorized repositories, pinned to commit SHAs with permission-aware retrieval and file/line citations.
 - Price alerts, fare signals, personalised ranking; A/B testing framework.
 - **Exit:** search p95 < 300 ms at peak; recommendations live; load test at 5× launch forecast passed.
 
