@@ -56,7 +56,8 @@ Use Docker Engine 28 or newer with Docker Compose. The data services are for loc
 ```bash
 cp .env.example .env
 docker compose up -d          # Postgres, MySQL, Mongo, Elasticsearch, Redis, Qdrant, MinIO
-# app install/run commands land with the Phase 1 scaffold — see ROADMAP.md
+# Run the traveller-facing UI preview (sample data only):
+cd apps/web && npm ci && npm run dev
 ```
 
 ## Documentation
@@ -68,6 +69,7 @@ docker compose up -d          # Postgres, MySQL, Mongo, Elasticsearch, Redis, Qd
 - [City-wise booking](docs/CITY_BOOKING.md) — the city-first product model
 - [Aggregator adapter spec (Skyscanner · MakeMyTrip · Booking.com)](docs/integrations/AGGREGATOR_ADAPTER_SPEC.md)
 - [Multi-model AI layer (Manus · Gemini · Claude · ChatGPT · Meta AI · Vertex · Azure OpenAI)](docs/ai/MULTI_MODEL_AI_LAYER.md)
+- [Traveller web preview](apps/web/README.md) — offer cards with provider-sourced prices and advisory verification states (illustrative fixtures only)
 - [API sketch](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Community](docs/COMMUNITY.md)
 - [Phase 2 plan](docs/PHASE2_PLAN.md) · [Multi-cloud (Azure/AWS/GCP)](docs/MULTI_CLOUD.md) · [Security architecture](docs/SECURITY_ARCHITECTURE.md)
 - [Code safety](docs/CODE_SAFETY.md) · [Scalability](docs/SCALABILITY.md) · [Community features](docs/COMMUNITY_FEATURES.md) · [Stakeholder presentation](docs/STAKEHOLDER_PRESENTATION.md)

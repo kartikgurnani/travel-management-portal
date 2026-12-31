@@ -26,6 +26,7 @@ Local upgrade instructions and compatibility details are in [Deployment](docs/DE
 
 ### Added
 - Multi-model AI layer for cross-provider price checking: Manus AI, Gemini, Claude, ChatGPT/GPT, Meta AI (Llama) via Vertex AI and Azure OpenAI endpoints, tiered alias routing (T1–T4), live-catalog resolution, price-verdict schemas (`docs/ai/`).
+- Traveller web preview with offer cards showing provider quote, provider attribution, advisory status, checked-at time, confidence where available, and an explicit unverified fallback state (`apps/web/`). Sample fixtures only; live supplier and AI services are not connected.
 
 ### Added
 - Aggregator adapter specification for Skyscanner, MakeMyTrip and Booking.com: canonical contract, OpenAPI sketch, sequence flows and JSON Schemas (`docs/integrations/`). See PR `feat/aggregator-adapter-spec`.
