@@ -27,6 +27,9 @@ Local upgrade instructions and compatibility details are in [Deployment](docs/DE
 <!-- /coderabbit-ai-generated:v1 -->
 
 ### Added
+- Search/AI/repository request form and Wiki pages for provider status, grounded answers, read-only repository retrieval, privacy controls, and delivery stages (`.github/ISSUE_TEMPLATE/search_ai_repo_knowledge.yml`, `docs/wiki/`). README and roadmap now link the material; no live web-search or repository-answer service is connected.
+
+### Added
 - Multi-model AI layer for cross-provider price checking: Manus AI, Gemini, Claude, ChatGPT/GPT, Meta AI (Llama) via Vertex AI and Azure OpenAI endpoints, tiered alias routing (T1–T4), live-catalog resolution, price-verdict schemas (`docs/ai/`).
 - Traveller web preview with offer cards showing provider quote, provider attribution, advisory status, checked-at time, confidence where available, and an explicit unverified fallback state (`apps/web/`). Sample fixtures only; live supplier and AI services are not connected.
 - Re-pricing gate demo and policy helpers: retain provider quotes when advisory verification is unavailable, require quote-specific consent for a changed re-price, block unavailable/mismatched/expired quotes, and test these rules. The UI is simulated; live provider, server, booking, and payment enforcement are not connected. See [technical overview](docs/ai/PRICE_VERIFICATION_FALLBACK_AND_REPRICING.md) and [version-neutral release draft](docs/releases/PRICE_VERIFICATION_FALLBACK_AND_REPRICING_DRAFT.md).
