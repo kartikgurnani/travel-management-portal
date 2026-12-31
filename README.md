@@ -37,15 +37,21 @@ Full detail: [Architecture](docs/ARCHITECTURE.md) · [Database strategy](docs/DA
 travel-management-portal/
 ├── apps/            # web (Next.js), admin, mobile-web shells
 ├── services/        # api (NestJS), workers, search-indexer
-├── packages/        # shared contracts, UI, config, provider SDK
+├── packages/        # shared contracts, ui, config, provider-sdk
 ├── docs/            # architecture, roadmap, integrations, ADRs
 ├── infra/           # docker, environments, IaC notes
 └── .github/         # templates, workflows, release config
 ```
 
-## Getting started
+<!-- coderabbit-ai-generated:v1 -->
 
-Requirements: Node.js 22+, Corepack, pnpm 10.6.5+, and Docker Engine 28+ with Docker Compose.
+<!-- coderabbit-ai-generated-section:v1:3427e1668d4282099e6d93453cd78969070eae65ee4a5800f59e6241851e90de -->
+
+## Getting started (Phase 0 scaffold)
+
+Use Docker Engine 28 or newer with Docker Compose. The data services are for local development and publish to IPv4 loopback. See the [security policy](SECURITY.md#local-data-layer) and [upgrade instructions](docs/DEPLOYMENT.md#local-data-layer-upgrade).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ```bash
 corepack enable
