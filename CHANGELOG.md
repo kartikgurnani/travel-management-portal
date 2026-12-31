@@ -27,7 +27,7 @@ Local upgrade instructions and compatibility details are in [Deployment](docs/DE
 <!-- /coderabbit-ai-generated:v1 -->
 
 ### Added
-- Search/AI/repository request form and Wiki pages for provider status, grounded answers, read-only repository retrieval, privacy controls, and delivery stages (`.github/ISSUE_TEMPLATE/search_ai_repo_knowledge.yml`, `docs/wiki/`). README and roadmap now link the material; no live web-search or repository-answer service is connected.
+- Search/AI/repository request form and Wiki pages for provider status, grounded answers, read-only repository retrieval, privacy controls, and delivery stages (`.github/ISSUE_TEMPLATE/search_ai_repo_knowledge.yml`, `docs/wiki/`). README and roadmap link the material; the version-neutral [release-note draft](docs/releases/SEARCH_AI_REPOSITORY_KNOWLEDGE_DRAFT.md) records that web search and repository answers are not live services.
 
 ### Added
 - Multi-model AI layer for cross-provider price checking: Manus AI, Gemini, Claude, ChatGPT/GPT, Meta AI (Llama) via Vertex AI and Azure OpenAI endpoints, tiered alias routing (T1–T4), live-catalog resolution, price-verdict schemas (`docs/ai/`).
