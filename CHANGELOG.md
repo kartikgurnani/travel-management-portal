@@ -14,6 +14,7 @@ Format follows Keep a Changelog. Releases use docs/releases/TEMPLATE.md.
 - Initial pnpm workspace and Turborepo task graph for the existing web preview.
 - Shared strict TypeScript compiler defaults in `@travel-portal/typescript-config`.
 - Stakeholder reply template to collect Vertex AI and Azure region/residency decisions, cross-cloud failover preferences, and per-tier AI budget limits before the price-verification pilot (`docs/ai/STAKEHOLDER_CONFIGURATION_FEEDBACK_TEMPLATE.md`).
+- Fixture-backed travel deals showcase at `/deals` and a product plan for hotel channel-manager and CRM/marketing integrations. Prices and offers remain illustrative; no live supplier or marketing connection is configured.
 
 ### Security
 - Published ports for all seven local data services now bind to IPv4 loopback. CI checks the resolved Compose configuration for non-loopback port bindings and host networking.

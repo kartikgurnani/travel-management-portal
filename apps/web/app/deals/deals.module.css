@@ -1,0 +1,54 @@
+.shell { min-height: 100vh; background: #f4f7fa; color: #13263b; }
+.topbar { min-height: 72px; display: flex; align-items: center; gap: 38px; padding: 0 max(24px, calc((100vw - 1180px) / 2)); background: #fff; border-bottom: 1px solid #e5ebef; }
+.brand { color: #10283f; font: 800 18px Arial, sans-serif; letter-spacing: -.6px; }
+.brand span { color: #137d77; }
+.topbar nav { display: flex; align-self: stretch; align-items: center; gap: 24px; color: #647487; font-size: 13px; }
+.topbar nav a { display: flex; align-items: center; min-height: 100%; border-bottom: 2px solid transparent; }
+.topbar nav a:focus-visible, .brand:focus-visible { outline: 3px solid #8ec8bf; outline-offset: 3px; }
+.topbar nav .active { color: #10283f; border-color: #137d77; font-weight: 700; }
+.previewPill { margin-left: auto; padding: 7px 11px; border: 1px solid #d7e8e4; border-radius: 99px; background: #f5fbf9; color: #426b68; font-size: 11px; font-weight: 700; }
+.hero { max-width: 1180px; margin: 54px auto 24px; padding: 0 24px; }
+.eyebrow { margin: 0 0 8px; color: #137d77; font-size: 10px; font-weight: 800; letter-spacing: 1.45px; }
+.hero h1 { max-width: 750px; margin: 0 0 12px; font: 800 clamp(34px, 4vw, 48px)/1.12 Arial, sans-serif; letter-spacing: -1.8px; }
+.hero h1 span { color: #137d77; }
+.hero > p:last-child { max-width: 640px; margin: 0; color: #617184; font-size: 15px; }
+.notice { max-width: 1132px; margin: 0 auto 30px; padding: 14px 17px; border: 1px solid #edcf9e; border-radius: 11px; background: #fff8e9; color: #71501f; font-size: 12px; }
+.notice strong { color: #68450f; }
+.featured, .dealSection { max-width: 1132px; margin: 0 auto 44px; }
+.sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+.sectionHeading .eyebrow { margin-bottom: 4px; }
+.sectionHeading h2 { margin: 0; color: #13263b; font: 800 25px Arial, sans-serif; letter-spacing: -.65px; }
+.sampleTag { padding: 6px 9px; border-radius: 7px; background: #edf2f6; color: #647487; font-size: 10px; font-weight: 700; }
+.featuredGrid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; }
+.featureCard { min-height: 208px; display: flex; flex-direction: column; align-items: flex-start; padding: 21px; border: 1px solid #e0e8ed; border-radius: 15px; background: white; box-shadow: 0 10px 26px rgb(22 45 68 / 4%); }
+.featurePrimary { border-color: #cde3df; background: linear-gradient(145deg, #f3fbf8, #fff 70%); }
+.cardKicker { color: #137d77; font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
+.featureCard h3 { margin: 17px 0 7px; font: 800 19px Arial, sans-serif; letter-spacing: -.35px; }
+.featureCard p { margin: 0; color: #647487; font-size: 11px; line-height: 1.55; }
+.featureDestination { margin-top: auto; padding-top: 17px; color: #718090; font-size: 9px; font-weight: 800; letter-spacing: .75px; }
+.sectionIntro { max-width: 390px; margin: 0 0 2px; color: #718090; font-size: 11px; }
+.filters { display: flex; align-items: end; gap: 13px; margin: 0 0 15px; padding: 14px; border: 1px solid #e0e8ed; border-radius: 11px; background: white; }
+.filters label { display: grid; gap: 5px; color: #617184; font-size: 10px; font-weight: 700; }
+.filters select { min-width: 170px; min-height: 38px; padding: 0 10px; border: 1px solid #dce4ea; border-radius: 7px; background: #fff; color: #13263b; font-size: 12px; }
+.filters select:focus-visible { outline: 3px solid #8ec8bf; outline-offset: 2px; }
+.resultCount { margin-left: auto; padding-bottom: 9px; color: #748293; font-size: 11px; }
+.dealGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.dealCard { display: flex; flex-direction: column; min-height: 240px; padding: 17px; border: 1px solid #e0e8ed; border-radius: 13px; background: white; box-shadow: 0 7px 22px rgb(22 45 68 / 3%); }
+.dealTopline { display: flex; justify-content: space-between; gap: 10px; color: #8a97a4; font-size: 9px; }
+.category { padding: 4px 7px; border-radius: 5px; background: #edf5f3; color: #31766e; font-weight: 800; text-transform: uppercase; }
+.dealCard h3 { margin: 15px 0 3px; font: 800 16px Arial, sans-serif; }
+.route { margin: 0; color: #137d77; font-size: 11px; font-weight: 700; }
+.description { margin: 9px 0 14px; color: #718090; font-size: 10px; }
+.priceRow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 11px; border-top: 1px solid #edf0f3; color: #768495; font-size: 9px; }
+.priceRow strong { color: #10283f; font: 800 19px Arial, sans-serif; }
+.meta { margin: 6px 0 0; color: #8995a1; font-size: 9px; }
+.nonLive { margin-top: 9px; color: #9a5b13; font-size: 9px; font-weight: 700; }
+.empty { padding: 18px; border: 1px dashed #ccd7df; border-radius: 10px; color: #647487; font-size: 12px; }
+.airlineNote { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 17px; padding: 18px 20px; border: 1px solid #dfe8ee; border-radius: 12px; background: #fff; }
+.airlineNote .eyebrow { margin-bottom: 4px; }
+.airlineNote h3 { margin: 0; font: 800 15px Arial, sans-serif; }
+.airlineNote > p { max-width: 630px; margin: 0; color: #667687; font-size: 10px; }
+.footer { max-width: 1132px; display: flex; justify-content: space-between; gap: 16px; margin: 0 auto; padding: 17px 0 25px; border-top: 1px solid #e0e7ed; color: #8492a0; font-size: 9px; }
+@media (max-width: 1180px) { .notice, .featured, .dealSection, .footer { margin-right: 24px; margin-left: 24px; } }
+@media (max-width: 760px) { .topbar { min-height: 64px; gap: 16px; padding: 0 17px; } .topbar nav { gap: 12px; font-size: 10px; } .previewPill { display: none; } .hero { margin-top: 39px; padding: 0 19px; } .notice, .featured, .dealSection, .footer { margin-right: 18px; margin-left: 18px; } .featuredGrid { grid-template-columns: 1fr; } .featureCard { min-height: 175px; } .sectionHeading { align-items: flex-start; flex-direction: column; gap: 7px; } .filters { align-items: stretch; flex-direction: column; } .filters select { width: 100%; } .resultCount { margin-left: 0; padding-bottom: 0; } .dealGrid { grid-template-columns: 1fr; } .airlineNote { align-items: flex-start; flex-direction: column; gap: 9px; } .footer { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .shell { scroll-behavior: auto; } }
