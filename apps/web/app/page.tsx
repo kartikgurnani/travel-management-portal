@@ -16,6 +16,7 @@ export default function HomePage() {
         </a>
         <nav className="top-nav" aria-label="Primary navigation">
           <a className="active" href="#offers">Search</a>
+          <a href="/deals">Deals</a>
           <a href="#how-checks-work">How checks work</a>
         </nav>
         <span className="preview-pill"><span aria-hidden="true" /> Preview</span>
