@@ -1,0 +1,68 @@
+.shell { min-height: 100vh; background: #f4f7fa; color: #13263b; }
+.topbar { min-height: 72px; display: flex; align-items: center; gap: 38px; padding: 0 max(24px, calc((100vw - 1180px) / 2)); background: #fff; border-bottom: 1px solid #e5ebef; }
+.brand { color: #10283f; font: 800 18px Arial, sans-serif; letter-spacing: -.6px; }
+.brand span { color: #137d77; }
+.topbar nav { display: flex; align-self: stretch; align-items: center; gap: 24px; color: #647487; font-size: 13px; }
+.topbar nav a { display: flex; align-items: center; min-height: 100%; border-bottom: 2px solid transparent; }
+.topbar nav a:focus-visible, .brand:focus-visible { outline: 3px solid #8ec8bf; outline-offset: 3px; }
+.topbar nav .active { color: #10283f; border-color: #137d77; font-weight: 700; }
+.previewPill { margin-left: auto; padding: 7px 11px; border: 1px solid #d7e8e4; border-radius: 99px; background: #f5fbf9; color: #426b68; font-size: 11px; font-weight: 700; }
+.hero { max-width: 1180px; margin: 48px auto 22px; padding: 0 24px; }
+.eyebrow { margin: 0 0 8px; color: #137d77; font-size: 10px; font-weight: 800; letter-spacing: 1.45px; }
+.hero h1 { max-width: 750px; margin: 0 0 12px; font: 800 clamp(34px, 4vw, 47px)/1.12 Arial, sans-serif; letter-spacing: -1.8px; }
+.hero h1 span { color: #137d77; }
+.hero > p:last-child { max-width: 650px; margin: 0; color: #617184; font-size: 14px; }
+.notice { max-width: 1132px; margin: 0 auto 20px; padding: 13px 16px; border: 1px solid #edcf9e; border-radius: 11px; background: #fff8e9; color: #71501f; font-size: 11px; }
+.notice strong { color: #68450f; }
+.controls { max-width: 1132px; display: flex; align-items: end; gap: 11px; margin: 0 auto 14px; padding: 15px; border: 1px solid #e0e8ed; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgb(22 45 68 / 3%); }
+.controls label { flex: 1 1 180px; display: grid; gap: 5px; color: #617184; font-size: 10px; font-weight: 700; }
+.controls select, .controls input { width: 100%; min-height: 38px; padding: 0 10px; border: 1px solid #dce4ea; border-radius: 7px; background: #fff; color: #13263b; font-size: 11px; }
+.controls select:focus-visible, .controls input:focus-visible, .dayButton:focus-visible { outline: 3px solid #8ec8bf; outline-offset: 2px; }
+.routeArrow { padding-bottom: 9px; color: #7a8996; font-size: 17px; }
+.routeSummary { max-width: 1132px; display: flex; align-items: center; gap: 17px; margin: 0 auto 22px; padding: 15px 18px; border: 1px solid #e0e8ed; border-radius: 12px; background: #fff; }
+.routeSummary > div { display: grid; grid-template-columns: auto 1fr; column-gap: 9px; align-items: baseline; }
+.routeCode { grid-row: span 2; color: #137d77; font: 800 17px Arial, sans-serif; }
+.routeSummary strong { color: #17324b; font-size: 12px; }
+.routeCity { color: #8592a0; font-size: 9px; }
+.routeLine { color: #a3b1bb; font-size: 11px; white-space: nowrap; }
+.tripType { margin-left: auto; padding: 6px 9px; border-radius: 7px; background: #eef3f6; color: #667687; font-size: 9px; font-weight: 700; }
+.calendarSection, .compareSection, .selectedSection { max-width: 1132px; margin: 0 auto 25px; }
+.sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+.sectionHeading .eyebrow { margin-bottom: 4px; }
+.sectionHeading h2 { margin: 0; color: #13263b; font: 800 21px Arial, sans-serif; letter-spacing: -.5px; }
+.monthSummary { display: grid; justify-items: end; gap: 2px; color: #718090; font-size: 9px; }
+.monthSummary strong { color: #10283f; font: 800 18px Arial, sans-serif; }
+.monthSummary small { font-size: 9px; }
+.calendar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 13px; border: 1px solid #e0e8ed; border-radius: 13px; background: #fff; box-shadow: 0 8px 24px rgb(22 45 68 / 3%); }
+.weekRow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+.weekday { padding: 5px 0; color: #718090; font-size: 9px; font-weight: 800; text-align: center; }
+.emptyCell { min-height: 80px; }
+.dayCell { min-width: 0; }
+.dayButton { width: 100%; min-height: 80px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 8px; border: 1px solid #e6edf1; border-radius: 9px; background: #fbfcfd; color: #13263b; text-align: left; cursor: pointer; }
+.dayButton:hover { border-color: #9ec9c2; background: #f1f9f7; }
+.selectedDay { border-color: #137d77; background: #eef8f5; box-shadow: inset 0 0 0 1px #137d77; }
+.dayNumber { color: #718090; font-size: 9px; font-weight: 700; }
+.dayButton strong { max-width: 100%; overflow: hidden; color: #16344e; font: 800 12px Arial, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.dayButton small { width: 100%; overflow: hidden; color: #788796; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.calendarHint { margin: 8px 2px 0; color: #718090; font-size: 9px; }
+.sampleTag { padding: 6px 9px; border-radius: 7px; background: #edf2f6; color: #647487; font-size: 9px; font-weight: 700; }
+.carrierGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.carrierCard { padding: 15px; border: 1px solid #e0e8ed; border-radius: 11px; background: #fff; }
+.carrierBest { border-color: #cce3dc; background: #f5fbf8; }
+.rank { color: #137d77; font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+.carrierCard h3 { margin: 8px 0 3px; font: 800 14px Arial, sans-serif; }
+.carrierCard > strong { color: #10283f; font: 800 21px Arial, sans-serif; }
+.carrierCard p { margin: 4px 0 7px; color: #677789; font-size: 9px; }
+.carrierCard small { color: #8895a1; font-size: 8px; }
+.flightList { display: grid; gap: 8px; }
+.flightRow { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid #e0e8ed; border-radius: 10px; background: #fff; }
+.flightRow > div { display: grid; gap: 3px; }
+.carrierName { color: #17324b; font-size: 11px; font-weight: 800; }
+.flightRow small { color: #778594; font-size: 9px; }
+.flightPrice { justify-items: end; }
+.flightPrice strong { color: #10283f; font: 800 17px Arial, sans-serif; }
+.emptyState { padding: 15px; border: 1px dashed #d1dce3; border-radius: 9px; color: #718090; font-size: 10px; }
+.repriceNote { margin: 10px 0 0; color: #798795; font-size: 9px; }
+.footer { max-width: 1132px; display: flex; justify-content: space-between; gap: 16px; margin: 0 auto; padding: 17px 0 25px; border-top: 1px solid #e0e7ed; color: #8492a0; font-size: 9px; }
+@media (max-width: 1180px) { .notice, .controls, .routeSummary, .calendarSection, .compareSection, .selectedSection, .footer { margin-right: 24px; margin-left: 24px; } }
+@media (max-width: 760px) { .topbar { min-height: 64px; gap: 16px; padding: 0 17px; } .topbar nav { gap: 12px; font-size: 10px; } .previewPill { display: none; } .hero { margin-top: 37px; padding: 0 19px; } .notice, .controls, .routeSummary, .calendarSection, .compareSection, .selectedSection, .footer { margin-right: 17px; margin-left: 17px; } .controls { align-items: stretch; flex-direction: column; } .routeArrow { display: none; } .routeSummary { flex-wrap: wrap; gap: 12px; } .routeLine { display: none; } .tripType { margin-left: auto; } .sectionHeading { align-items: flex-start; flex-direction: column; gap: 8px; } .monthSummary { justify-items: start; } .calendar { gap: 3px; padding: 7px; } .emptyCell { min-height: 58px; } .dayButton { min-height: 58px; align-items: center; padding: 5px 2px; text-align: center; } .dayButton strong { font-size: 9px; } .dayButton small { display: none; } .carrierGrid { grid-template-columns: 1fr; } .flightRow { align-items: flex-start; } .footer { flex-direction: column; } }
