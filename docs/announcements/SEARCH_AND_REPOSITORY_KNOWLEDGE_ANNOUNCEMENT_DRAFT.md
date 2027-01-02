@@ -3,6 +3,8 @@
 **Announcement draft for Travel Management Portal V0.10**
 **Publication status:** Draft for review. This announcement covers planning and documentation work, not a launch of search or repository-Q&A features.
 
+**Release status:** V0.10 is published as a GitHub Release at tag `V0.10` on December 31, 2026. This post is a draft announcement about the documentation and planning included in that release.
+
 Travel Management Portal V0.10 adds a structured way to propose future search capabilities, repository-hosted guidance, and a roadmap for grounded answers. It does not connect a web-search engine, index a repository, or expose an AI search assistant. Booking, travel inventory, and price behavior are unchanged.
 
 ## What is available now
@@ -11,7 +13,7 @@ The project now has a detailed GitHub request form for proposals involving web s
 
 The repository's `docs/wiki/` section explains provider status, grounded-search design, and repository knowledge. These are repository-hosted pages; the separate GitHub Wiki has not been initialized. The roadmap records licensed public-web lookup and permission-aware repository Q&A as Phase 3 work. The phases are dependency-based, not calendar commitments.
 
-The [V0.10 GitHub Release](https://github.com/kartikgurnani/travel-management-portal/releases/tag/V0.10) contains the release scope. The [roadmap](../ROADMAP.md) and [search and AI design](../wiki/Search-and-AI-Knowledge.md) describe the proposed next steps.
+The [published V0.10 GitHub Release](https://github.com/kartikgurnani/travel-management-portal/releases/tag/V0.10) contains the release scope. It was published on December 31, 2026. The [roadmap](../ROADMAP.md) and [search and AI design](../wiki/Search-and-AI-Knowledge.md) describe the proposed next steps.
 
 ## What is not launching
 
@@ -45,4 +47,4 @@ The next steps depend on provider availability, approved data boundaries, and pa
 
 ## Maintainer note — remove before publication
 
-The V0.10 GitHub Release is already published, but its release body still says that no version was selected and no tag or GitHub Release exists. It also says the publication date is unset and that no GitHub Release has been created. Those statements conflict with the published `V0.10` release. Reconcile the release description before publishing this blog post. This draft avoids repeating the stale status claims.
+The published release body contains stale draft statements. The verified GitHub Release is `V0.10`, tagged `V0.10`, and was published on December 31, 2026. Before publication, update the release body to remove claims that no version was selected, no tag or release exists, the publication date is unset, or no GitHub Release has been created. This PR updates the announcement draft only; it does not edit the published release or the user's separate working-tree release-note draft.
